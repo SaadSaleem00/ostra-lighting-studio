@@ -2,7 +2,7 @@
 
 # Ostra
 
-A lamp shop that does not exist, for people who like lamps.
+A lamp shop that does not exist, for people who like lamps. [**Go in**](https://ostra-lighting-studio.vercel.app)
 
 I made Ostra as a practice project, mostly for fun. I wanted to find out how far a WordPress shop can go before it stops feeling like a WordPress shop. So I invented a small lighting studio, gave it six lamps, and built everything around one idea: **you can switch the whole site off.** There is a cord in the top corner. Pull it.
 
@@ -84,7 +84,7 @@ It is made with WordPress, WooCommerce, PHP, MariaDB, JavaScript, Three.js and G
 
 ## About the live version
 
-The link at the top right of this repository opens the copy in `web`. It looks and moves like the original, and you can fill a cart, get declined by the bank and post a letter. All of that stays in your browser. Accounts, stock and the admin need the WordPress version.
+[ostra-lighting-studio.vercel.app](https://ostra-lighting-studio.vercel.app) shows the copy in `web`. It looks and moves like the original, and you can fill a cart, get declined by the bank and post a letter. All of that stays in your browser. Accounts, stock and the admin need the WordPress version.
 
 <br>
 
