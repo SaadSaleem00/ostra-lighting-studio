@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "layout": { "contentSize": "42rem", "wideSize": "76rem" },
+    "color": { "palette": [
+      { "slug": "ink", "name": "Ink", "color": "#14201f" },
+      { "slug": "paper", "name": "Paper", "color": "#eef2f0" },
+      { "slug": "vermilion", "name": "Vermilion", "color": "#e2492f" },
+      { "slug": "teal", "name": "Teal", "color": "#17505c" }
+    ] }
+  }
+}

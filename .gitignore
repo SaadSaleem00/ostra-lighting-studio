@@ -1,0 +1,8 @@
+node_modules/
+*.log
+*.sql
+.env
+LOGINS.txt
+wp-config.php
+.vercel/
+.netlify/
