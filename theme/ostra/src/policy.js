@@ -67,15 +67,16 @@ function known() {
 
 /* ---------- the cookie jar ---------- */
 const EXPLAIN = [
-  [/^ostra-light$/, 'Remembers whether you left the light on.'],
-  [/^woocommerce_(items_in_cart|cart_hash)$/, 'Tells the shop that your cart is not empty.'],
-  [/^wc_(cart_hash|fragments|cart_created)/, 'A copy of your cart, so pages load faster.'],
-  [/^(storeApi|wc-blocks|WOOCOMMERCE_CHECKOUT)/i, 'A copy of your cart for the cart and checkout pages.'],
-  [/^(wp-settings|wordpress_|WP_|wp_|wp-)/i, 'Set by WordPress for people who log in.'],
-];
-function jar() {
+  [/^ostra-light$/, 'Light', 'Remembers whether you left the light on.'],
+  [/^(ostra-country|oc_country)$/, 'Country', 'Remembers which country you chose.'],
+  [/^ostra-cart$|^woocommerce_items_in_cart$/, 'Cart', 'Keeps your lamps in your cart.'],
+  [/^woocommerce_cart_hash$|^wc_cart_(hash|created)/, 'Cart changes', 'Notices when your cart changes.'],
+  [/^(wc_fragments|storeApi|wc-blocks|WOOCOMMERCE_CHECKOUT)/i, 'Cart copy', 'Helps the cart and checkout load faster.'],
+  [/^(wp-settings|wordpress_|WP_|wp_|wp-)/i, 'Sign-in', 'For people who log in.'],
+];function jar() {
   const list = $('.jar');
   if (!list) return;
+  const about = (name) => EXPLAIN.find(([r]) => r.test(name)) || [null, name, 'Not set by Ostra.'];
   const draw = () => {
     const found = [];
     document.cookie.split('; ').filter(Boolean).forEach((c) => { const name = c.split('=')[0]; found.push({ name, kind: 'cookie', drop: () => { document.cookie = `${name}=; path=/; max-age=0`; } }); });
@@ -88,10 +89,10 @@ function jar() {
     }
     list.replaceChildren(...found.map((f) => {
       const li = document.createElement('li');
-      const name = Object.assign(document.createElement('code'), { textContent: f.name });
-      const why = Object.assign(document.createElement('span'), { textContent: `${EXPLAIN.find(([r]) => r.test(f.name))?.[1] || 'Not set by Ostra.'} (${f.kind})` });
+      const name = Object.assign(document.createElement('code'), { textContent: about(f.name)[1] });
+      const why = Object.assign(document.createElement('span'), { textContent: `${about(f.name)[2]} (${f.kind})` });
       const button = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Remove' });
-      button.setAttribute('aria-label', `Remove ${f.name}`);
+      button.setAttribute('aria-label', `Remove ${about(f.name)[1]}`);
       button.onclick = () => { f.drop(); draw(); };
       li.append(name, why, button);
       return li;

@@ -1,6 +1,7 @@
 // The live address has no server behind it, so this keeps the cart in the browser.
 (() => {
   const KEY = 'ostra-cart';
+  try { ['ostra-demo-cart', 'ostra-demo-country'].forEach((old) => localStorage.removeItem(old)); } catch { /* private window */ } // Names from an older version.
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const write = (cart) => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch { /* private window */ } };
   let list;
