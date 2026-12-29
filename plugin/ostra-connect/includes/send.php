@@ -4,7 +4,9 @@ defined( 'ABSPATH' ) || exit;
 
 /* Actions: WordPress says "this just happened", and we do something extra. */
 add_action( 'wp_after_insert_post', function ( $id, $post, $update ) { if ( ! $update && 'enquiry' === $post->post_type ) { oc_send( 'lead', $id ); } }, 10, 3 );
-add_action( 'woocommerce_order_status_processing', function ( $id ) { oc_send( 'order', $id ); } );
+/* A new order waits until it is paid, so it starts as "On hold", not "Processing". */
+add_filter( 'woocommerce_cod_process_payment_order_status', function () { return 'on-hold'; } );
+add_action( 'woocommerce_order_status_on-hold', function ( $id ) { oc_send( 'order', $id ); } );
 add_action( 'oc_retry', 'oc_send', 10, 3 );
 
 /** What we send. It is read again from the database each time, so a retry never sends old data. */
