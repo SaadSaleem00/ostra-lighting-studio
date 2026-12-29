@@ -1,0 +1,390 @@
+{
+  "id": "ostraNewOrder001",
+  "name": "2. New order alert",
+  "nodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000032",
+      "name": "Order arrives",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ostra-order",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ostraSecretKey01",
+          "name": "Ostra secret key"
+        }
+      },
+      "webhookId": "ostra-order"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000033",
+      "name": "Map the order",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "order_id0",
+              "name": "order_id",
+              "value": "={{ Number($json.body.order_id) }}",
+              "type": "number"
+            },
+            {
+              "id": "total1",
+              "name": "total",
+              "value": "={{ $json.body.total + ' ' + $json.body.currency }}",
+              "type": "string"
+            },
+            {
+              "id": "euros2",
+              "name": "euros",
+              "value": "={{ Number($json.body.total_euros) }}",
+              "type": "number"
+            },
+            {
+              "id": "country3",
+              "name": "country",
+              "value": "={{ $json.body.country }}",
+              "type": "string"
+            },
+            {
+              "id": "items4",
+              "name": "items",
+              "value": "={{ $json.body.items }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000034",
+      "name": "Is this order new?",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Ostra orders"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "order_id",
+              "condition": "eq",
+              "keyValue": "={{ String($json.order_id) }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000035",
+      "name": "Save the order",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Ostra orders"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "order_id": "={{ String($('Map the order').item.json.order_id) }}",
+            "total": "={{ $('Map the order').item.json.total }}",
+            "country": "={{ $('Map the order').item.json.country }}",
+            "items": "={{ $('Map the order').item.json.items }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "order_id",
+              "displayName": "order_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "country",
+              "displayName": "country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "items",
+              "displayName": "items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000037",
+      "name": "Is it a big order?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c36",
+              "leftValue": "={{ $('Map the order').item.json.euros }}",
+              "rightValue": 400,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000038",
+      "name": "Big order",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        -100
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "subject0",
+              "name": "subject",
+              "value": "={{ 'Big order ' + $('Map the order').item.json.order_id + ': ' + $('Map the order').item.json.total }}",
+              "type": "string"
+            },
+            {
+              "id": "message1",
+              "name": "message",
+              "value": "={{ 'Pack this one first. ' + $('Map the order').item.json.items + ', to ' + $('Map the order').item.json.country }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000039",
+      "name": "Normal order",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        100
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "subject0",
+              "name": "subject",
+              "value": "={{ 'New order ' + $('Map the order').item.json.order_id + ': ' + $('Map the order').item.json.total }}",
+              "type": "string"
+            },
+            {
+              "id": "message1",
+              "name": "message",
+              "value": "={{ $('Map the order').item.json.items + ', to ' + $('Map the order').item.json.country }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000040",
+      "name": "Email the owner",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/wp-json/ostra-connect/v1/notify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ subject: $json.subject, message: $json.message }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ostraSecretKey01",
+          "name": "Ostra secret key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "Order arrives": {
+      "main": [
+        [
+          {
+            "node": "Map the order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map the order": {
+      "main": [
+        [
+          {
+            "node": "Is this order new?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is this order new?": {
+      "main": [
+        [
+          {
+            "node": "Save the order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the order": {
+      "main": [
+        [
+          {
+            "node": "Is it a big order?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it a big order?": {
+      "main": [
+        [
+          {
+            "node": "Big order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Normal order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Big order": {
+      "main": [
+        [
+          {
+            "node": "Email the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normal order": {
+      "main": [
+        [
+          {
+            "node": "Email the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi",
+    "errorWorkflow": "ostraProblems001"
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -1,7 +1,15 @@
 <?php
 /** Colour choice and buy button for one lamp. Works without JavaScript as a normal WooCommerce form. */
 $lamp = $args['lamp'];
-if ( ! $lamp['colours'] ) { return; }
+if ( ! $lamp['colours'] && ! $lamp['id'] ) { return; }
+if ( ! $lamp['colours'] ) : // A simple product: nothing to choose, only a button. ?>
+<form class="buy" method="post" action="<?php echo esc_url( wc_get_cart_url() ); ?>">
+	<input type="hidden" name="add-to-cart" value="<?php echo esc_attr( $lamp['id'] ); ?>">
+	<button class="button button-light" type="submit"><?php echo esc_html( sprintf( __( 'Add to cart, %s', 'ostra' ), $lamp['price'] ) ); ?></button>
+</form>
+	<?php
+	return;
+endif;
 $now  = current( array_filter( $lamp['colours'], function ( $c ) use ( $lamp ) { return $c['hex'] === $lamp['shade']; } ) );
 $now  = $now ? $now : $lamp['colours'][0];
 ?>

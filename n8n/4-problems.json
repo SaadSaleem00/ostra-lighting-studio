@@ -1,0 +1,127 @@
+{
+  "id": "ostraProblems001",
+  "name": "4. When something fails",
+  "nodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000046",
+      "name": "A workflow failed",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000047",
+      "name": "Write the problem down",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Ostra problems"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "where": "={{ $json.workflow.name }}",
+            "what": "={{ ($json.execution?.lastNodeExecuted || 'Start') + ': ' + ($json.execution?.error?.message || 'unknown') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "where",
+              "displayName": "where",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "what",
+              "displayName": "what",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000048",
+      "name": "Warn the owner",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8090/wp-json/ostra-connect/v1/notify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ subject: 'Problem in: ' + $json.where, message: $json.what }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ostraSecretKey01",
+          "name": "Ostra secret key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "A workflow failed": {
+      "main": [
+        [
+          {
+            "node": "Write the problem down",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the problem down": {
+      "main": [
+        [
+          {
+            "node": "Warn the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "tags": []
+}

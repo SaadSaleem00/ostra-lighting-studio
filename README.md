@@ -58,6 +58,16 @@ The contact form is a letter, lit by the lamp you are asking about. It asks diff
 
 <br>
 
+## 20:45 &nbsp; Somebody sorts the post
+
+A second plugin, Ostra Connect, does two jobs. In the header, visitors choose their country, and prices, delivery and discounts change to their currency with fresh exchange rates. Behind the counter, it tells n8n about every new letter and order.
+
+n8n takes it from there. It checks a letter, asks an AI what it is about, how urgent it is and how to answer, and writes that back into the shop as a private note. If the AI is asleep, simple rules do the sorting. If n8n is asleep, the shop tries again later. Nobody gets an automatic reply: a person always reads first.
+
+The workflows are in [`n8n`](n8n), without any keys.
+
+<br>
+
 ## 21:00 &nbsp; Closing time
 
 The checkout is real WooCommerce, with stock, delivery zones, refunds and order emails. The only invented part is the bank. I wrote a small payment method where you decide whether the payment is approved or declined, so anyone can try both without a card.
@@ -72,6 +82,8 @@ Emails never leave the shop. They land in an outbox inside the admin, which is u
 |---|---|
 | [`theme/ostra`](theme/ostra) | How everything looks: templates, styles, drawings and the 3D lamps |
 | [`plugin/ostra-studio`](plugin/ostra-studio) | What the shop can do: lamp details, the demo bank, the letters and the outbox |
+| [`plugin/ostra-connect`](plugin/ostra-connect) | Currencies, and the line between the shop and n8n |
+| [`n8n`](n8n) | Four workflows: letters, orders, a daily report and problems |
 | [`web`](web) | A copy of every page that runs without a server |
 | [`tools`](tools) | The script that makes that copy |
 | [`brand`](brand) | The logo |
@@ -84,7 +96,7 @@ It is made with WordPress, WooCommerce, PHP, MariaDB, JavaScript, Three.js and G
 
 ## About the live version
 
-[ostra-lighting-studio.vercel.app](https://ostra-lighting-studio.vercel.app) shows the copy in `web`. It looks and moves like the original, and you can fill a cart, get declined by the bank and post a letter. All of that stays in your browser. Accounts, stock and the admin need the WordPress version.
+[ostra-lighting-studio.vercel.app](https://ostra-lighting-studio.vercel.app) shows the copy in `web`. It looks and moves like the original, and you can fill a cart, get declined by the bank and post a letter. All of that stays in your browser. Accounts, stock, the admin and n8n need the WordPress version.
 
 <br>
 

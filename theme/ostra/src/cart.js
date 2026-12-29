@@ -35,13 +35,23 @@ function draw(cart) {
     const less = el('button', { type: 'button', textContent: '−', ariaLabel: `One ${name} less` });
     const more = el('button', { type: 'button', textContent: '+', ariaLabel: `One ${name} more`, disabled: item.quantity >= item.quantity_limits.maximum });
     const gone = el('button', { type: 'button', className: 'cart-remove', textContent: 'Remove', ariaLabel: `Remove ${name}` });
-    less.onclick = () => change(item.quantity - 1);
-    more.onclick = () => change(item.quantity + 1);
+    // Fast clicks are counted first and sent together, so none get lost.
+    const shown = el('span', { textContent: item.quantity });
+    let want = item.quantity;
+    let wait;
+    const step = (by) => {
+      want = Math.max(0, Math.min(item.quantity_limits.maximum, want + by));
+      shown.textContent = want;
+      clearTimeout(wait);
+      wait = setTimeout(() => change(want), 250);
+    };
+    less.onclick = () => step(-1);
+    more.onclick = () => step(1);
     gone.onclick = () => change(0);
     return el('li', {},
       el('img', { src: item.images[0]?.thumbnail || '', alt: '', width: 96, height: 96 }),
       el('div', {}, el('a', { href: item.permalink, textContent: name }), el('span', { className: 'cart-colour', textContent: colour }),
-        el('div', { className: 'cart-qty' }, less, el('span', { textContent: item.quantity }), more, gone)),
+        el('div', { className: 'cart-qty' }, less, shown, more, gone)),
       el('strong', { textContent: money(item.totals.line_total, item.totals) }));
   }));
   document.querySelector('.cart-total').textContent = money(cart.totals.total_items, cart.totals);

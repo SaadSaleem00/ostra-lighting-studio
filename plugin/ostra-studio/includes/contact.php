@@ -136,7 +136,8 @@ function ostra_handle_contact() {
 	$size  = function ( $key ) use ( $text ) { return (string) round( min( 15, max( 1, (float) $text( $key ) ) ), 1 ); };
 	$topic = sanitize_key( $text( 'c_topic' ) );
 	$use   = sanitize_key( $text( 'c_use' ) );
-	$lamp  = get_page_by_path( sanitize_title( $text( 'c_lamp' ) ), OBJECT, 'product' );
+	$slug  = sanitize_title( $text( 'c_lamp' ) );
+	$lamp  = $slug ? get_page_by_path( $slug, OBJECT, 'product' ) : null; // An empty name would match an unfinished product.
 	$v     = array(
 		'name'    => mb_substr( $text( 'c_name' ), 0, 100 ),
 		'email'   => mb_substr( $text( 'c_email' ), 0, 150 ),

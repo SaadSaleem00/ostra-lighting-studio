@@ -91,6 +91,9 @@ for (const { id } of colours) {
   demo[id] = { name: item.name, price: Number(item.prices.price), permalink: local(item.permalink), variation: item.variation, quantity_limits: { maximum: 99 }, images: item.images.slice(0, 1).map((i) => ({ thumbnail: local(i.thumbnail) })), totals: { currency_code, currency_minor_unit, currency_prefix, currency_suffix } };
 }
 save('demo-products.json', JSON.stringify(demo));
+// Today's exchange rates, saved once, so the web copy asks no other website for anything.
+const { rates } = await (await fetch('https://open.er-api.com/v6/latest/EUR')).json();
+save('rates.json', JSON.stringify(Object.fromEntries(['GBP', 'USD', 'AUD', 'SEK', 'PKR'].map((c) => [c, rates[c]]))));
 fs.copyFileSync(path.join(here, 'demo.js'), path.join(out, 'demo.js'));
 
 for (const dir of ['js', 'fonts', 'img']) for (const f of fs.readdirSync(path.join(site, 'wp-content/themes/ostra/assets', dir))) files.add(`/wp-content/themes/ostra/assets/${dir}/${f}`);

@@ -123,6 +123,7 @@ function ostra_lamp( $post = null ) {
 		}
 	}
 	return array(
+		'id'       => $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ? $product->get_id() : 0,
 		'name'     => get_the_title( $post ),
 		'slug'     => $post->post_name,
 		'url'      => get_permalink( $post ),

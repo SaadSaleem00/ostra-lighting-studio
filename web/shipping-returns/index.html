@@ -47,6 +47,10 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 .woocommerce form .form-row .required { visibility: visible; }
 /*# sourceURL=woocommerce-inline-inline-css */
 </style>
+<style id="ostra-connect-inline-css">
+.oc-pick{position:relative;display:flex;align-items:center;min-height:2.75rem;font-weight:600}.oc-pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;color:#17202a;background:#fff}.oc-now::after{content:"";display:inline-block;width:.4em;height:.4em;margin:0 0 .2em .4em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.oc-now{white-space:nowrap}@media(max-width:640px){.oc-now::after{display:none}}.oc-pick:focus-within .oc-now{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+/*# sourceURL=ostra-connect-inline-css */
+</style>
 <link rel='stylesheet' id='ostra-css' href='/wp-content/themes/ostra/assets/css/main.css?v=1798392060' media='all' />
 <link rel='stylesheet' id='ostra-parts-css' href='/wp-content/themes/ostra/assets/css/parts.css?v=1798392525' media='all' />
 <link rel="canonical" href="https://ostra-lighting-studio.vercel.app/shipping-returns/" />
@@ -63,7 +67,14 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 <li id="menu-item-25" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-25"><a href="/contact/">Contact</a></li>
 </ul>	</nav>
 		<div class="header-tools">
-		<a class="account-link" href="/account/" aria-label="Your account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg></a>
+				<form class="oc-pick" method="get" action="">
+			<label class="screen-reader-text" for="oc-country">Country and currency</label>
+			<select id="oc-country" name="oc_country">
+				<option value="EU"  selected='selected' data-short="EUR">Europe, EUR</option><option value="GB"  data-short="GBP">United Kingdom, GBP</option><option value="US"  data-short="USD">United States, USD</option><option value="AU"  data-short="AUD">Australia, AUD</option><option value="SE"  data-short="SEK">Sweden, SEK</option><option value="PK"  data-short="PKR">Pakistan, PKR</option>			</select>
+			<span class="oc-now" aria-hidden="true">EUR</span>
+			<noscript><button type="submit">Change</button></noscript>
+		</form>
+				<a class="account-link" href="/account/" aria-label="Your account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg></a>
 		<a class="cart-open" href="/cart/">Cart <span class="cart-count" hidden>0</span></a>
 	</div>
 		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-text">Menu</span></button>
@@ -158,10 +169,10 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 <li id="menu-item-29" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29"><a href="/cookies/">Cookies</a></li>
 <li id="menu-item-30" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30"><a href="/terms/">Terms of use</a></li>
 </ul></nav>
-		<div class="footer-find"><p>Ostra is a fictional studio and a demo shop. Nothing is sold or sent, and no money is taken.</p></div>
+		<div class="footer-find"><p>Ostra is a fictional studio and a demo shop. Nothing is sold or sent, and no money is taken.</p><p>Prices in other currencies are worked out from euros. <a href="https://www.exchangerate-api.com" rel="nofollow">Rates By Exchange Rate API</a></p></div>
 	</div>
 </footer>
-<script id="ostra-js-module" src="/wp-content/themes/ostra/assets/js/main.js?v=1798392527" type="module"></script>
+<script id="ostra-js-module" src="/wp-content/themes/ostra/assets/js/main.js?v=1798567476" type="module"></script>
 <script id="wp-script-module-data-ostra" type="application/json">
 {"api":"/wp-json/wc/store/v1","nonce":""}
 </script>

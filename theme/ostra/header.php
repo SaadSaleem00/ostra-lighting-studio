@@ -15,6 +15,7 @@
 	</nav>
 	<?php if ( function_exists( 'WC' ) ) : $count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0; ?>
 	<div class="header-tools">
+		<?php do_action( 'ostra_header_tools' ); // A plugin can add something here. ?>
 		<a class="account-link" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php esc_attr_e( 'Your account', 'ostra' ); ?>"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg></a>
 		<a class="cart-open" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php esc_html_e( 'Cart', 'ostra' ); ?> <span class="cart-count" <?php echo $count ? '' : 'hidden'; ?>><?php echo esc_html( $count ); ?></span></a>
 	</div>

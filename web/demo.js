@@ -7,8 +7,20 @@
   const products = () => (list ??= realFetch('/demo-products.json').then((r) => r.json()));
   const realFetch = window.fetch.bind(window);
 
+  // The WordPress version asks the server for prices in the chosen currency. Here the saved rates do that job.
+  const SIGNS = { EU: ['EUR', '€'], GB: ['GBP', '£'], US: ['USD', '$'], AU: ['AUD', '$'], SE: ['SEK', 'kr '], PK: ['PKR', '₨ '] };
+  let land = 'EU';
+  try { land = SIGNS[localStorage.getItem('ostra-demo-country')] ? localStorage.getItem('ostra-demo-country') : 'EU'; } catch { /* private window */ }
+  const [code, sign] = SIGNS[land];
+  let rate = 1;
+  const rates = land === 'EU' ? Promise.resolve() : realFetch('/rates.json').then((r) => r.json()).then((r) => { rate = r[code] || 1; });
+  const turn = (n) => Math.round(n * rate);
+  const tag = (n) => `${sign}${n.toLocaleString('en')}`;
+
   async function view() {
-    const all = await products();
+    const all = structuredClone(await products());
+    await rates;
+    for (const p of Object.values(all)) { p.price = turn(p.price); Object.assign(p.totals, { currency_code: code, currency_prefix: sign }); }
     const items = Object.entries(read()).filter(([id]) => all[id]).map(([id, quantity]) => {
       const p = all[id];
       return { ...p, key: id, id: Number(id), quantity, totals: { ...p.totals, line_total: String(p.price * quantity) } };
@@ -35,13 +47,15 @@
     return answer(await view());
   };
 
-  const money = (n) => `€${n.toLocaleString('en')}`;
+  const money = tag;
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
   async function checkout(form) {
+    await rates;
     const lines = document.querySelector('.demo-lines');
-    const regions = { eu: [12, 400], uk: [18, 400], world: [35, Infinity] };
+    const regions = { eu: [turn(12), turn(400)], uk: [turn(18), turn(400)], world: [turn(35), Infinity] };
     const cart = await view();
+    form.elements.region.value = { EU: 'eu', SE: 'eu', GB: 'uk' }[land] || 'world';
     const goods = Number(cart.totals.total_items);
     document.querySelector('.demo-checkout').hidden = !cart.items_count;
     document.querySelector('.demo-empty').hidden = !!cart.items_count;
@@ -95,7 +109,24 @@
     form.addEventListener('submit', (e) => { e.preventDefault(); location.href = `/contact/sent/${lamp.value || 'gancio'}/`; });
   }
 
+  async function currency() {
+    const pick = document.querySelector('.oc-pick select');
+    if (!pick) return;
+    pick.value = land;
+    document.querySelector('.oc-now').textContent = code;
+    pick.addEventListener('change', () => { try { localStorage.setItem('ostra-demo-country', pick.value); } catch { /* private window */ } location.reload(); });
+    if (land === 'EU' || document.body.classList.contains('has-band')) return; // The policy pages quote euros.
+    await rates;
+    const change = (node) => {
+      if (node.nodeType === 3) { if (/€\s?\d/.test(node.data)) node.data = node.data.replace(/€\s?(\d[\d,]*)/g, (_, n) => tag(turn(Number(n.replace(/,/g, ''))))); return; }
+      if (!/^(SCRIPT|STYLE|TEXTAREA)$/.test(node.nodeName)) node.childNodes.forEach(change);
+    };
+    change(document.body);
+    new MutationObserver((all) => all.forEach((m) => (m.type === 'characterData' ? change(m.target) : m.addedNodes.forEach(change)))).observe(document.body, { subtree: true, childList: true, characterData: true });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    currency();
     const count = Object.values(read()).reduce((a, b) => a + b, 0);
     document.querySelectorAll('.cart-count').forEach((n) => { n.textContent = count; n.hidden = !count; });
     const pay = document.querySelector('.demo-form');
