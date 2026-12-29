@@ -12,7 +12,7 @@ $specs = array( __( 'Size', 'ostra' ) => $lamp['size'], __( 'Material', 'ostra' 
 		<h1><?php echo esc_html( $lamp['name'] ); ?></h1>
 		<p class="viewer-type"><?php echo esc_html( $lamp['type'] ); ?></p>
 		<p><?php echo esc_html( $lamp['summary'] ); ?></p>
-		<?php get_template_part( 'parts/buy', null, array( 'lamp' => $lamp ) ); ?>
+		<?php get_template_part( 'parts/buy', null, array( 'lamp' => $lamp, 'count' => true ) ); ?>
 	</div>
 	<p class="viewer-hint"><?php esc_html_e( 'Drag to look around', 'ostra' ); ?></p>
 </section>

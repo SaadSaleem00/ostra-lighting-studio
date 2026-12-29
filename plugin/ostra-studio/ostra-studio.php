@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Ostra Studio
- * Description: Everything Ostra needs on top of WooCommerce: lamp fields and enamel colours for products, a demo payment method, policy page tools, a contact form and a local email outbox.
+ * Description: Everything Ostra needs on top of WooCommerce: lamp fields and enamel colours for products, policy page tools, a contact form and a local email outbox.
  * Version: 2.0.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -24,7 +24,6 @@ add_action(
 );
 
 require __DIR__ . '/includes/products.php';
-require __DIR__ . '/includes/demo-payment.php';
 require __DIR__ . '/includes/policy-tools.php';
 require __DIR__ . '/includes/contact.php';
 require __DIR__ . '/includes/journal.php';

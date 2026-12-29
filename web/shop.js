@@ -1,16 +1,16 @@
-// Runs only in the web copy. It answers the shop's cart requests from the browser, because there is no server behind it.
+// The live address has no server behind it, so this keeps the cart in the browser.
 (() => {
-  const KEY = 'ostra-demo-cart';
+  const KEY = 'ostra-cart';
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const write = (cart) => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch { /* private window */ } };
   let list;
-  const products = () => (list ??= realFetch('/demo-products.json').then((r) => r.json()));
+  const products = () => (list ??= realFetch('/lamps.json').then((r) => r.json()));
   const realFetch = window.fetch.bind(window);
 
   // The WordPress version asks the server for prices in the chosen currency. Here the saved rates do that job.
   const SIGNS = { EU: ['EUR', '€'], GB: ['GBP', '£'], US: ['USD', '$'], AU: ['AUD', '$'], SE: ['SEK', 'kr '], PK: ['PKR', '₨ '] };
   let land = 'EU';
-  try { land = SIGNS[localStorage.getItem('ostra-demo-country')] ? localStorage.getItem('ostra-demo-country') : 'EU'; } catch { /* private window */ }
+  try { land = SIGNS[localStorage.getItem('ostra-country')] ? localStorage.getItem('ostra-country') : 'EU'; } catch { /* private window */ }
   const [code, sign] = SIGNS[land];
   let rate = 1;
   const rates = land === 'EU' ? Promise.resolve() : realFetch('/rates.json').then((r) => r.json()).then((r) => { rate = r[code] || 1; });
@@ -51,43 +51,44 @@
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
   async function checkout(form) {
+    const show = (name, value) => { document.querySelector(`.pay-${name}`).textContent = value; };
     await rates;
-    const lines = document.querySelector('.demo-lines');
     const regions = { eu: [turn(12), turn(400)], uk: [turn(18), turn(400)], world: [turn(35), Infinity] };
-    const cart = await view();
     form.elements.region.value = { EU: 'eu', SE: 'eu', GB: 'uk' }[land] || 'world';
-    const goods = Number(cart.totals.total_items);
-    document.querySelector('.demo-checkout').hidden = !cart.items_count;
-    document.querySelector('.demo-empty').hidden = !!cart.items_count;
-    lines.replaceChildren(...cart.items.map((i) => el('li', {}, el('img', { src: i.images[0]?.thumbnail || '', alt: '', width: 72, height: 72 }), el('span', { textContent: `${i.name}, ${i.variation.map((v) => v.value).join(', ')}, ${i.quantity} ×` }), el('strong', { textContent: money(i.price * i.quantity) }))));
+    let goods = 0;
+    let total = 0;
     const sum = () => {
       const [cost, free] = regions[form.elements.region.value];
       const delivery = goods >= free ? 0 : cost;
-      document.querySelector('.demo-delivery').textContent = delivery ? money(delivery) : 'Free';
-      document.querySelector('.demo-total').textContent = money(goods + delivery);
+      total = goods + delivery;
+      show('delivery', delivery ? money(delivery) : 'Free');
+      show('total', money(total));
     };
+    const draw = async () => {
+      const cart = await view();
+      goods = Number(cart.totals.total_items);
+      document.querySelector('.pay').hidden = !cart.items_count;
+      document.querySelector('.pay-empty').hidden = !!cart.items_count;
+      document.querySelector('.pay-lines').replaceChildren(...cart.items.map((i) => el('li', {}, el('img', { src: i.images[0]?.thumbnail || '', alt: '', width: 64, height: 64 }), el('span', { textContent: `${i.name}, ${i.variation.map((v) => v.value).join(', ')}, ${i.quantity} ×` }), el('strong', { textContent: money(i.price * i.quantity) }))));
+      sum();
+    };
+    await draw();
+    document.querySelector('dialog.cart-drawer, .cart-drawer')?.addEventListener('close', () => { if (document.querySelector('.pay-done').hidden) draw(); });
     form.addEventListener('change', sum);
-    sum();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const note = document.querySelector('.demo-note');
-      if (form.elements.bank.value === 'decline') {
-        note.textContent = 'The demo bank declined this payment. Choose "Approve the payment" and place the order again.';
-        note.hidden = false;
-        note.focus();
-        return;
-      }
-      note.hidden = true;
+      show('name', form.elements.first.value.trim());
+      show('number', String(Date.now()).slice(-6));
+      show('paid', money(total));
       write({});
       document.querySelectorAll('.cart-count').forEach((n) => { n.hidden = true; });
-      document.querySelector('.demo-checkout').hidden = true;
-      const done = document.querySelector('.demo-done');
+      document.querySelector('.pay').hidden = true;
+      const done = document.querySelector('.pay-done');
       done.hidden = false;
       done.focus();
       scrollTo({ top: 0 });
     });
   }
-
   function contact(form) {
     const ask = new URLSearchParams(location.search);
     const topic = form.querySelector(`[name=c_topic][value="${CSS.escape(ask.get('topic') || '')}"]`);
@@ -114,7 +115,7 @@
     if (!pick) return;
     pick.value = land;
     document.querySelector('.oc-now').textContent = code;
-    pick.addEventListener('change', () => { try { localStorage.setItem('ostra-demo-country', pick.value); } catch { /* private window */ } location.reload(); });
+    pick.addEventListener('change', () => { try { localStorage.setItem('ostra-country', pick.value); } catch { /* private window */ } location.reload(); });
     if (land === 'EU' || document.body.classList.contains('has-band')) return; // The policy pages quote euros.
     await rates;
     const change = (node) => {
@@ -129,7 +130,7 @@
     currency();
     const count = Object.values(read()).reduce((a, b) => a + b, 0);
     document.querySelectorAll('.cart-count').forEach((n) => { n.textContent = count; n.hidden = !count; });
-    const pay = document.querySelector('.demo-form');
+    const pay = document.querySelector('.pay-form');
     if (pay) checkout(pay);
     const letter = document.querySelector('.letter');
     if (letter) contact(letter);

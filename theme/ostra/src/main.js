@@ -183,6 +183,18 @@ async function startRoom() {
 }
 
 /* ---------- colour choice: say which colour, and when it ships ---------- */
+$$('.buy-count').forEach((box) => {
+  const input = $('input', box);
+  const [less, more] = $$('button', box);
+  const set = (n) => {
+    input.value = Math.max(1, Math.min(Number(input.max), Math.floor(n) || 1));
+    less.disabled = input.value === '1';
+    more.disabled = input.value === input.max;
+  };
+  [less, more].forEach((b) => b.addEventListener('click', () => set(Number(input.value) + Number(b.dataset.step))));
+  input.addEventListener('change', () => set(Number(input.value)));
+});
+
 $$('.buy').forEach((form) => form.addEventListener('change', (e) => {
   if (!e.target.matches('.swatch input')) return;
   $('.buy-note', form).textContent = `${e.target.dataset.name}. ${e.target.dataset.note}`;

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US" data-light="on">
 <head>
-<script src="/demo.js"></script>
+<script src="/shop.js"></script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Cart &#8211; Ostra</title>
@@ -62,7 +62,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 /*# sourceURL=ostra-connect-inline-css */
 </style>
 <link rel='stylesheet' id='ostra-css' href='/wp-content/themes/ostra/assets/css/main.css?v=1798392060' media='all' />
-<link rel='stylesheet' id='ostra-parts-css' href='/wp-content/themes/ostra/assets/css/parts.css?v=1798392525' media='all' />
+<link rel='stylesheet' id='ostra-parts-css' href='/wp-content/themes/ostra/assets/css/parts.css?v=1798572991' media='all' />
 <link rel='stylesheet' id='ostra-shop-css' href='/wp-content/themes/ostra/assets/css/shop.css?v=1798384625' media='all' />
 <link rel="canonical" href="https://ostra-lighting-studio.vercel.app/cart/" />
 <noscript><style>.woocommerce-product-gallery{ opacity: 1 !important; }</style></noscript>
@@ -71,7 +71,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 /*# sourceURL=core-block-supports-inline-css */
 </style>
 
-<style>.demo-shop{padding-block:9rem 5rem}.demo-intro{max-width:38rem;font-size:1.15rem}.demo-checkout{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;margin-top:2rem}.demo-shop [hidden]{display:none!important}.demo-form fieldset{border:0;padding:0;margin:0 0 2rem}.demo-form legend{font:600 1.5rem/1.2 var(--display);margin-bottom:.6rem;padding:0}.demo-form label{display:flex;gap:.7rem;align-items:center;padding:.45rem 0;cursor:pointer}.demo-form input{width:1.2rem;height:1.2rem;accent-color:#e2492f}.demo-lines{list-style:none;padding:0;margin:1rem 0}.demo-lines li{display:grid;grid-template-columns:72px 1fr auto;gap:1rem;align-items:center;padding:.6rem 0}.demo-lines img{border-radius:.6rem}.demo-sum p{display:flex;justify-content:space-between;margin:.5rem 0}.demo-big{font-size:1.4rem}@media(max-width:799px){.demo-checkout{grid-template-columns:1fr}}</style></head>
+<style>.pay-page{padding-block:9rem 5rem}.pay-page [hidden]{display:none!important}.pay{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);margin-top:2rem;align-items:start}.pay-form fieldset{border:0;padding:0;margin:0 0 2.2rem;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.pay-form legend{font:600 1.5rem/1.2 var(--display);margin-bottom:.8rem;padding:0}.pay-field{display:grid;gap:.35rem;font-weight:600}.is-wide,.pay-regions label,.pay-how{grid-column:1/-1}.pay-field input{width:100%;min-width:0;height:3.1rem;padding:0 .9rem;border:1.5px solid currentColor;border-radius:.6rem;background:#fff;color:#16201f;font:inherit;font-weight:400}.pay-field input:focus-visible{outline:3px solid #e2492f;outline-offset:2px}.pay-regions{gap:0!important}.pay-regions label{display:flex;gap:.7rem;align-items:center;padding:.6rem 0;cursor:pointer}.pay-regions input{flex:none;width:1.2rem;height:1.2rem;accent-color:#e2492f}.pay-how{margin:0;padding:1.1rem 1.2rem;border-radius:.8rem;background:rgb(22 32 31/.07)}.pay-small{font-size:.95rem;margin-top:1rem}.pay-sum{padding:1.6rem;border-radius:1rem;background:rgb(22 32 31/.07)}.pay-sum h2{margin-top:0;font-size:1.5rem}.pay-done{outline:0;margin-top:1.5rem}.pay-done h2{margin:0 0 .8rem}.pay-done p{max-width:36rem;margin:0 0 1.6rem}.pay-lines{list-style:none;padding:0;margin:1rem 0}.pay-lines li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:1rem;align-items:center;padding:.6rem 0}.pay-lines img{border-radius:.6rem}.pay-sum p{display:flex;justify-content:space-between;margin:.5rem 0}.pay-big{font-size:1.35rem}@media(max-width:799px){.pay-page{padding-block:7rem 4rem}.pay{grid-template-columns:minmax(0,1fr)}.pay-sum{order:-1}}</style></head>
 <body class="wp-singular page-template-default page page-id-37 wp-embed-responsive wp-theme-ostra theme-ostra woocommerce-cart woocommerce-page woocommerce-no-js">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -90,7 +90,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 			<span class="oc-now" aria-hidden="true">EUR</span>
 			<noscript><button type="submit">Change</button></noscript>
 		</form>
-				<a class="account-link" href="/account/" aria-label="Your account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg></a>
+				
 		<a class="cart-open" href="/cart/">Cart <span class="cart-count" hidden>0</span></a>
 	</div>
 		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle-text">Menu</span></button>
@@ -112,21 +112,23 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 		</div>
 	</div>
 </dialog>
-<main id="main"><div class="wrap demo-shop"><h1>Checkout</h1>
-<p class="demo-intro">This is the web copy of a WordPress shop. The whole checkout works, but it stays in your browser: nothing is sent, and no money is taken.</p>
-<p class="form-note is-bad demo-note" role="alert" tabindex="-1" hidden></p>
-<div class="demo-empty" hidden><p>Your cart is empty.</p><a class="button" href="/collection/">Walk through the collection</a></div>
-<div class="demo-checkout" hidden><form class="demo-form">
-<fieldset><legend>Where should it go?</legend>
+<main id="main"><div class="wrap pay-page"><h1>Checkout</h1>
+<div class="pay-empty" hidden><p>Your cart is empty.</p><a class="button" href="/collection/">Walk through the collection</a></div>
+<div class="pay" hidden><form class="pay-form">
+<fieldset><legend>Contact</legend><label class="pay-field is-wide" for="p-email">Email<input id="p-email" name="email" required maxlength="120" type="email" autocomplete="email"></label></fieldset>
+<fieldset><legend>Delivery address</legend>
+<label class="pay-field" for="p-first">First name<input id="p-first" name="first" required maxlength="120" autocomplete="given-name"></label><label class="pay-field" for="p-last">Last name<input id="p-last" name="last" required maxlength="120" autocomplete="family-name"></label>
+<label class="pay-field is-wide" for="p-address">Address<input id="p-address" name="address" required maxlength="120" autocomplete="street-address"></label>
+<label class="pay-field" for="p-city">Town or city<input id="p-city" name="city" required maxlength="120" autocomplete="address-level2"></label><label class="pay-field" for="p-postcode">Postcode<input id="p-postcode" name="postcode" required maxlength="120" autocomplete="postal-code" pattern=".*[0-9A-Za-z].*[0-9A-Za-z].*" title="Your postcode"></label>
+<label class="pay-field is-wide" for="p-country">Country<input id="p-country" name="country" required maxlength="120" autocomplete="country-name"></label></fieldset>
+<fieldset class="pay-regions"><legend>Delivery</legend>
 <label><input type="radio" name="region" value="eu" checked> European Union, 2 to 4 days</label>
 <label><input type="radio" name="region" value="uk"> United Kingdom, 4 to 6 days</label>
 <label><input type="radio" name="region" value="world"> Everywhere else, 7 to 12 days</label></fieldset>
-<fieldset><legend>What should the bank answer?</legend>
-<label><input type="radio" name="bank" value="approve" checked> Approve the payment</label>
-<label><input type="radio" name="bank" value="decline"> Decline the payment</label></fieldset>
-<button class="button" type="submit">Place the demo order</button></form>
-<div class="demo-sum"><h2>Your lamps</h2><ul class="demo-lines"></ul><p><span>Delivery</span><strong class="demo-delivery"></strong></p><p class="demo-big"><span>Total</span><strong class="demo-total"></strong></p></div></div>
-<div class="demo-done" tabindex="-1" hidden><h2>Thank you. The lights are on.</h2><p>In the WordPress version, this order would now be in the shop admin, the stock would go down, and two emails would be on their way. Here, it was only for show.</p><a class="button" href="/collection/">Back to the lamps</a></div></div></main>
+<fieldset><legend>Payment</legend><p class="pay-how"><strong>Payment link by email.</strong> We check your lamp first, then email you a secure payment link. Nothing is charged today.</p></fieldset>
+<button class="button" type="submit">Place order</button><p class="pay-small">By ordering you agree to our <a href="/terms/">terms</a> and <a href="/privacy-policy/">privacy policy</a>.</p></form>
+<div class="pay-sum"><h2>Your lamps</h2><ul class="pay-lines"></ul><p><span>Delivery</span><strong class="pay-delivery"></strong></p><p class="pay-big"><span>Total</span><strong class="pay-total"></strong></p></div></div>
+<div class="pay-done" tabindex="-1" hidden><h2>Thank you, <span class="pay-name"></span>. The lights are on.</h2><p>Order <strong class="pay-number"></strong>, <strong class="pay-paid"></strong> in total. We check your lamp first. Your payment link comes by email within two working days.</p><a class="button" href="/collection/">Back to the lamps</a></div></div></main>
 <footer class="site-footer">
 	<div class="footer-row">
 		<a class="footer-sign" href="/"><svg class="logo is-hung" viewBox="0 -78 287 146" role="img" aria-label="Ostra" fill="none" stroke="none"><g class="hang hang-o" data-x="34"><path class="hang-cord" d="M34-150V2" stroke="currentColor" stroke-width="2"/><rect x="6" y="-22" width="56" height="88" fill="transparent"/><path d="M2 32a32 32 0 0 1 64 0z" fill="currentColor"/><path class="logo-light" d="M5 38h58a29.6 29.6 0 0 1-58 0z"/></g><g class="hang hang-s" data-x="103"><path class="hang-cord" d="M103-150V2" stroke="currentColor" stroke-width="2"/><rect x="75" y="-22" width="56" height="88" fill="transparent"/><g stroke="currentColor" stroke-width="15"><path d="M122 17.5C118 10.500 111.500 7.500 103 7.500c-10 0-15.500 4.500-15.500 11.500C87.500 28.500 96 30 104 31.700c9 1.900 17 4.300 17 13.300 0 8-7 11.500-17 11.500-8.500 0-15-3.500-19-10.500"/></g></g><g class="hang hang-t" data-x="150"><path class="hang-cord" d="M150-150V-18" stroke="currentColor" stroke-width="2"/><rect x="122" y="-22" width="56" height="88" fill="transparent"/><g stroke="currentColor" stroke-width="15"><path d="M150-20v60c0 11 5 16.500 15 16.500h5M137 7.500h32"/></g></g><g class="hang hang-r" data-x="193"><path class="hang-cord" d="M193-150V2" stroke="currentColor" stroke-width="2"/><rect x="165" y="-22" width="56" height="88" fill="transparent"/><g stroke="currentColor" stroke-width="15"><path d="M193 64V0M193 32c0-16 8-24.500 25-24.500"/></g></g><g class="hang hang-a" data-x="261"><path class="hang-cord" d="M261-150V2" stroke="currentColor" stroke-width="2"/><rect x="233" y="-22" width="56" height="88" fill="transparent"/><g stroke="currentColor" stroke-width="15"><circle cx="253" cy="32" r="24.500"/><path d="M277.500 0v64"/></g></g></svg></a>
@@ -143,10 +145,10 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 <li id="menu-item-29" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29"><a href="/cookies/">Cookies</a></li>
 <li id="menu-item-30" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30"><a href="/terms/">Terms of use</a></li>
 </ul></nav>
-		<div class="footer-find"><p>Ostra is a fictional studio and a demo shop. Nothing is sold or sent, and no money is taken.</p><p>Prices in other currencies are worked out from euros. <a href="https://www.exchangerate-api.com" rel="nofollow">Rates By Exchange Rate API</a></p></div>
+		<div class="footer-find"><p>Every part of every lamp can be bought on its own, so you can repair it instead of replacing it.</p><p>Prices in other currencies are worked out from euros. <a href="https://www.exchangerate-api.com" rel="nofollow">Rates By Exchange Rate API</a></p></div>
 	</div>
 </footer>
-<script id="ostra-js-module" src="/wp-content/themes/ostra/assets/js/main.js?v=1798567476" type="module"></script>
+<script id="ostra-js-module" src="/wp-content/themes/ostra/assets/js/main.js?v=1798572992" type="module"></script>
 <script id="wp-script-module-data-ostra" type="application/json">
 {"api":"/wp-json/wc/store/v1","nonce":""}
 </script>

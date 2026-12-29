@@ -2,9 +2,9 @@
 
 # Ostra
 
-A lamp shop that does not exist, for people who like lamps. [**Go in**](https://ostra-lighting-studio.vercel.app)
+A lamp shop for people who like lamps. [**Go in**](https://ostra-lighting-studio.vercel.app)
 
-I made Ostra as a practice project, mostly for fun. I wanted to find out how far a WordPress shop can go before it stops feeling like a WordPress shop. So I invented a small lighting studio, gave it six lamps, and built everything around one idea: **you can switch the whole site off.** There is a cord in the top corner. Pull it.
+I wanted to find out how far a WordPress shop can go before it stops feeling like a WordPress shop. So I took a small lighting studio with six lamps and built everything around one idea: **you can switch the whole site off.** There is a cord in the top corner. Pull it.
 
 The rest of this page follows one evening in the shop.
 
@@ -70,7 +70,7 @@ The workflows are in [`n8n`](n8n), without any keys.
 
 ## 21:00 &nbsp; Closing time
 
-The checkout is real WooCommerce, with stock, delivery zones, refunds and order emails. The only invented part is the bank. I wrote a small payment method where you decide whether the payment is approved or declined, so anyone can try both without a card.
+The checkout is WooCommerce, with stock, delivery zones, refunds and order emails. No card is asked for: the studio checks the lamp first and then emails a payment link.
 
 Emails never leave the shop. They land in an outbox inside the admin, which is useful when you want to show someone what a customer would receive.
 
@@ -81,7 +81,7 @@ Emails never leave the shop. They land in an outbox inside the admin, which is u
 | | |
 |---|---|
 | [`theme/ostra`](theme/ostra) | How everything looks: templates, styles, drawings and the 3D lamps |
-| [`plugin/ostra-studio`](plugin/ostra-studio) | What the shop can do: lamp details, the demo bank, the letters and the outbox |
+| [`plugin/ostra-studio`](plugin/ostra-studio) | What the shop can do: lamp details, the letters and the outbox |
 | [`plugin/ostra-connect`](plugin/ostra-connect) | Currencies, and the line between the shop and n8n |
 | [`n8n`](n8n) | Four workflows: letters, orders, a daily report and problems |
 | [`web`](web) | A copy of every page that runs without a server |
@@ -96,11 +96,10 @@ It is made with WordPress, WooCommerce, PHP, MariaDB, JavaScript, Three.js and G
 
 ## About the live version
 
-[ostra-lighting-studio.vercel.app](https://ostra-lighting-studio.vercel.app) shows the copy in `web`. It looks and moves like the original, and you can fill a cart, get declined by the bank and post a letter. All of that stays in your browser. Accounts, stock, the admin and n8n need the WordPress version.
+[ostra-lighting-studio.vercel.app](https://ostra-lighting-studio.vercel.app) shows the copy in `web`. It looks and moves like the original, and you can fill a cart, go through the checkout and write a letter. All of that stays in your browser. Accounts, stock, the admin and n8n need the WordPress version.
 
 <br>
 
 <img src="brand/ostra-mark-colour.svg" alt="" width="44">
 
-Nothing here is for sale. The lamps, the studio and the cat in the last window are made up.<br>
 Type: League Spartan and Albert Sans, both under the Open Font License. Code: GPL 2.0 or later, like WordPress.

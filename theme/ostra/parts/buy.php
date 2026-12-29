@@ -5,6 +5,7 @@ if ( ! $lamp['colours'] && ! $lamp['id'] ) { return; }
 if ( ! $lamp['colours'] ) : // A simple product: nothing to choose, only a button. ?>
 <form class="buy" method="post" action="<?php echo esc_url( wc_get_cart_url() ); ?>">
 	<input type="hidden" name="add-to-cart" value="<?php echo esc_attr( $lamp['id'] ); ?>">
+	<?php if ( ! empty( $args['count'] ) ) : ?><div class="buy-count"><button type="button" data-step="-1" aria-label="<?php esc_attr_e( 'One less', 'ostra' ); ?>" disabled>&minus;</button><input type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric" aria-label="<?php esc_attr_e( 'How many', 'ostra' ); ?>"><button type="button" data-step="1" aria-label="<?php esc_attr_e( 'One more', 'ostra' ); ?>">+</button></div><?php endif; ?>
 	<button class="button button-light" type="submit"><?php echo esc_html( sprintf( __( 'Add to cart, %s', 'ostra' ), $lamp['price'] ) ); ?></button>
 </form>
 	<?php
@@ -21,5 +22,6 @@ $now  = $now ? $now : $lamp['colours'][0];
 		<?php endforeach; ?>
 	</fieldset>
 	<p class="buy-note" aria-live="polite"><?php echo esc_html( $now['name'] . '. ' . $now['note'] ); ?></p>
+	<?php if ( ! empty( $args['count'] ) ) : ?><div class="buy-count"><button type="button" data-step="-1" aria-label="<?php esc_attr_e( 'One less', 'ostra' ); ?>" disabled>&minus;</button><input type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric" aria-label="<?php esc_attr_e( 'How many', 'ostra' ); ?>"><button type="button" data-step="1" aria-label="<?php esc_attr_e( 'One more', 'ostra' ); ?>">+</button></div><?php endif; ?>
 	<button class="button button-light" type="submit"><?php echo esc_html( sprintf( __( 'Add to cart, %s', 'ostra' ), $lamp['price'] ) ); ?></button>
 </form>
