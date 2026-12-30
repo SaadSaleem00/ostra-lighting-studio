@@ -33,6 +33,7 @@ $ranges  = array( 'width' => array( __( 'Width', 'ostra' ), 16, 76, 1, 40 ), 'he
 	<?php if ( isset( $part[1] ) ) : ?>
 	<section class="scale" aria-labelledby="<?php echo esc_attr( $part[1]['id'] ); ?>">
 		<div class="wrap scale-head"><h2 id="<?php echo esc_attr( $part[1]['id'] ); ?>"><?php echo esc_html( $part[1]['name'] ); ?></h2><div class="prose"><?php echo $part[1]['html']; // phpcs:ignore ?></div></div>
+		<p class="wrap scale-hint"><?php esc_html_e( 'Swipe to see all six', 'ostra' ); ?> <span aria-hidden="true">&rarr;</span></p>
 		<div class="scale-scroll" tabindex="0" role="region" aria-labelledby="<?php echo esc_attr( $part[1]['id'] ); ?>"><?php echo ostra_scale_drawing( ostra_lamps() ); // phpcs:ignore -- escaped in the function. ?></div>
 	</section>
 	<?php endif; ?>

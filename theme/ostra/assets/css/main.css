@@ -142,6 +142,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero-text, .viewer-text { align-self: end; padding-bottom: 9rem; padding-top: 52svh; }
   .hero-text p { margin: 1rem 0 1.3rem; }
   .hero-picks { flex-wrap: nowrap; gap: 1.3rem; overflow-x: auto; scrollbar-width: none; }
+  .lamp-detail { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; padding-block: 3.2rem 3.6rem; }
   .viewer { grid-template-rows: 56svh auto; min-height: 0; }
   .viewer canvas { height: 56svh; }
   .viewer .stage-poster { height: 56svh; }

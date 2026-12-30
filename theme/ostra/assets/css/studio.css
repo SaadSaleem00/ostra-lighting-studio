@@ -17,6 +17,7 @@
 .scale-head h2, .built-head h2, .repair h2 { font-size: clamp(2.3rem, 5vw, 4.4rem); }
 :is(.scale-head, .built-head) .prose > :last-child { margin-bottom: 0; }
 .scale-scroll { overflow-x: auto; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.scale-hint { display: none; }
 .sheet { display: block; width: 100%; min-width: 68rem; height: auto; color: var(--ink); }
 .sheet .grid { fill: none; stroke: var(--line); stroke-width: .15; }
 .sheet .desk { stroke: currentColor; stroke-width: .5; }
@@ -88,7 +89,11 @@
   .shade-room:not(.is-live) .shade-text > p:last-of-type { margin-bottom: 60vw; }
   .sliders label { grid-template-columns: 6.6rem 1fr 4.6rem; gap: .7rem; }
   .why, .scale-head, .built-head, .repair, .facts { grid-template-columns: 1fr; }
+  .scale-hint { display: block; margin-block: 1.2rem 0; font-weight: 600; }
+  .scale-scroll { margin-top: .8rem; }
+  .sheet text { font-size: 4.2px; }
   .repair-art { max-height: 24rem; order: -1; }
   .split { height: 70svh; }
   .split-right { max-width: 9rem; text-align: right; }
 }
+@media (max-width: 374px) { .shade-room { padding-top: 5.2rem; } .shade-text h1 { font-size: 2.3rem; } .shade-text > p { font-size: 1rem; line-height: 1.4; margin-top: .6rem; } }

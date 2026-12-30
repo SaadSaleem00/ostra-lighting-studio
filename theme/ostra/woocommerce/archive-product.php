@@ -43,7 +43,7 @@ $title = is_product_category() ? single_term_title( '', false ) . 's' : __( 'Six
 		<thead><tr><th scope="col"><?php esc_html_e( 'Lamp', 'ostra' ); ?></th><th scope="col"><?php esc_html_e( 'Size', 'ostra' ); ?></th><th scope="col"><?php esc_html_e( 'Made of', 'ostra' ); ?></th><th scope="col"><?php esc_html_e( 'Bulb', 'ostra' ); ?></th><th scope="col"><?php esc_html_e( 'Price', 'ostra' ); ?></th></tr></thead>
 		<tbody><?php foreach ( $lamps as $lamp ) : ?><tr>
 			<th scope="row"><a href="<?php echo esc_url( $lamp['url'] ); ?>"><img src="<?php echo esc_url( $lamp['on'] ); ?>" alt="" width="72" height="72" loading="lazy"><span><?php echo esc_html( $lamp['name'] ); ?><small><?php echo esc_html( $lamp['type'] ); ?></small></span></a></th>
-			<td><?php echo esc_html( $lamp['size'] ); ?></td><td><?php echo esc_html( $lamp['material'] ); ?></td><td><?php echo esc_html( $lamp['bulb'] ); ?></td><td><?php echo esc_html( $lamp['price'] ); ?></td>
+			<td data-label="<?php esc_attr_e( 'Size', 'ostra' ); ?>"><?php echo esc_html( $lamp['size'] ); ?></td><td data-label="<?php esc_attr_e( 'Made of', 'ostra' ); ?>"><?php echo esc_html( $lamp['material'] ); ?></td><td data-label="<?php esc_attr_e( 'Bulb', 'ostra' ); ?>"><?php echo esc_html( $lamp['bulb'] ); ?></td><td data-label="<?php esc_attr_e( 'Price', 'ostra' ); ?>"><?php echo esc_html( $lamp['price'] ); ?></td>
 		</tr><?php endforeach; ?></tbody>
 	</table></div>
 </section>

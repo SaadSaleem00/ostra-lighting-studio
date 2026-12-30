@@ -67,7 +67,7 @@
 @media (max-width: 799px) {
   .strip { flex-direction: column; height: auto; }
   .strip-lamp, .strip:not(:hover, :focus-within) .strip-lamp:first-child { flex: none; height: 44vw; min-height: 11rem; transition: height .6s; }
-  .strip-lamp img { height: auto; width: 74%; left: auto; right: -6%; top: 50%; translate: 0 -50%; mask-image: linear-gradient(90deg, transparent, #000 30%); }
+  .strip-lamp img { left: auto; right: 0; translate: none; mask-image: linear-gradient(90deg, transparent, #000 25%); }
   .strip-lamp:not(.is-lit) .on, .strip:not(:hover, :focus-within) .strip-lamp:first-child:not(.is-lit) .on { opacity: 0; }
   .strip-text span { opacity: 1; }
 }
@@ -228,7 +228,19 @@
   .cart-lines li { grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: .8rem; }
   .cart-lines img { width: 4.5rem; height: 4.5rem; }
   .header-tools { position: relative; z-index: 2; gap: 0; }
-  .room-stop { min-height: 150svh; align-items: end; }
+  .room-stop { min-height: 125svh; align-items: end; }
+  .policy-tabs div { width: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; padding-block: .6rem; }
+  .policy-tabs a { justify-self: start; padding: .7rem 0 .5rem; }
+  /* The table becomes one card for each lamp. */
+  .compare table { min-width: 0; }
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare tbody, .compare tr, .compare tbody th { display: block; }
+  .compare tr { padding: 1.3rem 0; border-top: 1px solid var(--line); }
+  .compare tbody :is(td, th) { padding: 0; border: 0; }
+  .compare tbody th { margin-bottom: .8rem; }
+  .compare td { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: .22rem 0; }
+  .compare td:empty { display: none; }
+  .compare td::before { content: attr(data-label); color: var(--soft); font-weight: 400; }
   .room-text { padding-block: 0 4rem; position: sticky; bottom: 0; max-width: none; width: 100%; }
   .room-text h2 { font-size: 3.6rem; }
   .room-stop::before { content: ""; position: absolute; inset: auto 0 0; height: 74svh; background: linear-gradient(transparent, var(--wall) 24%); }
@@ -251,8 +263,10 @@
   .tool-data tr { display: block; padding: .9rem 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 1100px) { .footer-row { grid-template-columns: 11rem 1.2fr 1fr 1.5fr; } .footer-row .footer-find { grid-column: 1 / -1; padding-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; } .footer-find p { margin: 0; } }
-@media (max-width: 799px) { .footer-row { grid-template-columns: 1fr 1fr; gap: 1.1rem 1.5rem; } .footer-row > :not(.footer-sign) { padding-top: 0; } .footer-sign { grid-column: 1 / -1; width: 10.5rem; } .footer-lamps { grid-column: 1 / -1; } .footer-lamps ul { columns: auto; display: flex; flex-wrap: wrap; gap: .1rem 1.2rem; } .footer-row .footer-find { grid-template-columns: 1fr; gap: .8rem; } .footer-sign::after { top: 5.2rem; } }
+@media (max-width: 799px) { .footer-row { grid-template-columns: 1fr 1fr; gap: 1.1rem 1.5rem; } .footer-row > :not(.footer-sign) { padding-top: 0; } .footer-sign { grid-column: 1 / -1; width: 10.5rem; } .footer-lamps { grid-column: 1 / -1; } .footer-lamps ul { columns: auto; display: flex; flex-wrap: wrap; gap: .1rem 1.2rem; } .footer-row .footer-find { grid-template-columns: 1fr; gap: .8rem; } .footer-sign::after { top: 5.2rem; height: 9rem; } }
 @media (max-width: 420px) { .account-link { min-width: 2.4rem; } }
+@media (max-width: 389px) { .site-header { gap: .5rem; } .site-header .logo { height: 1.7rem; } }
+@media (max-width: 374px) { .site-header .cord { display: none; } }
 @media (prefers-reduced-motion: reduce) { .art-lamp { animation: none; } }
 @media print { .site-header, .site-footer, .policy-tabs, .policy-guide, .policy-art, .tool, .cart-drawer { display: none !important; } .policy-hero { min-height: 0; padding-top: 0; background: none; color: #000; } .policy-body { display: block; } }
 /* Keep room for the password hint, so the Register button does not jump away while it is being clicked. */
